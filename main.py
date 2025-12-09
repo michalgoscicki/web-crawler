@@ -14,8 +14,6 @@ from concurrent.futures import ThreadPoolExecutor
 import math
 
 
-# --- LOGIKA CRAWLERA ---
-
 class WebCrawler:
     def __init__(self, start_url, max_depth, max_time, threads, log_callback):
         self.start_url = start_url
@@ -43,7 +41,6 @@ class WebCrawler:
 
             soup = BeautifulSoup(response.text, 'html.parser')
 
-            # Tytuł
             if soup.title and soup.title.string:
                 page_title = soup.title.string.strip()
             else:
@@ -152,7 +149,6 @@ class WebCrawler:
                     for item in res: queue.append(item)
 
 
-# --- GUI i WIZUALIZACJA ---
 
 class CrawlerApp:
     def __init__(self, root):
@@ -160,7 +156,6 @@ class CrawlerApp:
         self.root.title("Advanced Web Crawler")
         self.root.geometry("700x650")
 
-        # Konfiguracja
         config_frame = ttk.LabelFrame(root, text="Konfiguracja")
         config_frame.pack(padx=10, pady=5, fill="x")
 
@@ -243,7 +238,6 @@ class CrawlerApp:
         window.title("Mapa Sieci (Scroll to Zoom)")
         window.geometry("900x700")
 
-        # Tworzenie figury Matplotlib
         fig, ax = plt.subplots(figsize=(8, 6))
         layout = nx.spring_layout(graph, seed=42, k=0.6)
 
@@ -252,22 +246,18 @@ class CrawlerApp:
         ax.set_title("Kółko myszy: Zoom | Lewy przycisk: Pokaż info | Prawy przycisk: Przesuń", fontsize=10)
         ax.axis('off')
 
-        # Dymek informacyjny
         annot = ax.annotate("", xy=(0, 0), xytext=(10, 10), textcoords="offset points",
                             bbox=dict(boxstyle="round", fc="w"), arrowprops=dict(arrowstyle="->"))
         annot.set_visible(False)
 
-        # Osadzanie w Tkinter
         canvas = FigureCanvasTkAgg(fig, master=window)
         canvas.draw()
         canvas.get_tk_widget().pack(side=tk.TOP, fill=tk.BOTH, expand=1)
 
-        # PASEK NARZĘDZI (Daje opcje Zoom Box, Pan, Save)
         toolbar = NavigationToolbar2Tk(canvas, window)
         toolbar.update()
         canvas.get_tk_widget().pack(side=tk.TOP, fill=tk.BOTH, expand=1)
 
-        # --- OBSŁUGA ZDARZEŃ ---
 
         def update_annot(node_name, pos):
             annot.xy = pos
@@ -277,7 +267,6 @@ class CrawlerApp:
             annot.get_bbox_patch().set_alpha(0.9)
 
         def on_click(event):
-            # Kliknięcie lewym przyciskiem myszy - Info
             if event.button == 1 and event.inaxes == ax:
                 clicked_node = None
                 min_dist = float('inf')
@@ -295,9 +284,7 @@ class CrawlerApp:
                 canvas.draw_idle()
 
         def on_scroll(event):
-            # Obsługa zoomu kółkiem myszy
             base_scale = 1.1
-            # Ustalanie kierunku zoomu
             if event.button == 'up':
                 scale_factor = 1 / base_scale
             elif event.button == 'down':
@@ -305,19 +292,16 @@ class CrawlerApp:
             else:
                 return
 
-            # Pobranie obecnych granic osi
             cur_xlim = ax.get_xlim()
             cur_ylim = ax.get_ylim()
 
-            xdata = event.xdata  # Gdzie jest kursor (X)
-            ydata = event.ydata  # Gdzie jest kursor (Y)
+            xdata = event.xdata
+            ydata = event.ydata
 
             if xdata is None or ydata is None:
-                # Jeśli kursor poza wykresem, zoomujemy środek
                 xdata = (cur_xlim[0] + cur_xlim[1]) / 2
                 ydata = (cur_ylim[0] + cur_ylim[1]) / 2
 
-            # Obliczenie nowych granic (zoom centered on mouse cursor)
             new_width = (cur_xlim[1] - cur_xlim[0]) * scale_factor
             new_height = (cur_ylim[1] - cur_ylim[0]) * scale_factor
 
@@ -329,7 +313,6 @@ class CrawlerApp:
 
             canvas.draw_idle()
 
-        # Podpinanie zdarzeń
         canvas.mpl_connect("button_press_event", on_click)
         canvas.mpl_connect("scroll_event", on_scroll)
 
