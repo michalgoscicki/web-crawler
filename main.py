@@ -249,7 +249,7 @@ class CrawlerApp:
 
         nx.draw_networkx_nodes(graph, layout, ax=ax, node_size=80, node_color='skyblue')
         nx.draw_networkx_edges(graph, layout, ax=ax, alpha=0.3, arrows=True)
-        ax.set_title("Kółko myszy: Zoom | Lewy przycisk: Pokaż info | Prawy przycisk: Przesuń", fontsize=10)
+        ax.set_title("Kółko myszy: Zoom | Lewy przycisk: Pokaż info", fontsize=10)
         ax.axis('off')
 
         # Dymek informacyjny
