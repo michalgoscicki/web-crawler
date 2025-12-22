@@ -229,7 +229,6 @@ class CrawlerApp:
             self.start_btn.config(state='normal')
 
     def show_graph_window(self, graph):
-        """Tworzy nowe okno z wykresem, paskiem narzędzi i obsługą scrolla."""
         if graph.number_of_nodes() == 0:
             self.log_message("Brak danych do wizualizacji.")
             return
